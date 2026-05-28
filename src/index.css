@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Courier New", Courier, monospace, system-ui;
+  --font-mono: "Courier New", Courier, monospace, SFMono-Regular;
+}
+
+/* Custom Webkit Range Input Styling to match VJ Design Desk thumbs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00d1ff;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00d1ff;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px #00d1ff, 0 0 4px #00d1ff;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #00d1ff;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00d1ff;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px #00d1ff, 0 0 4px #00d1ff;
+}
+
+/* Seamless scanline overlay */
+.vj-scanline-crt {
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+}
+

@@ -1,0 +1,8 @@
+{
+  "name": "Liquid Holographic VJ Visualizer",
+  "description": "A high-fidelity real-time VJ live performance visualizer featuring liquid holographic energy streams, audio frequency dilation, metallic glass refractions, and deep space camera travel.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
