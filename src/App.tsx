@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { VJSettings, AudioSourceType, COLOR_PRESETS } from './types';
+import { VJSettings, AudioSourceType } from './types';
 import { AudioAnalyser } from './utils/audio';
 import VJCanvas from './components/VJCanvas';
 import InfoTag from './components/InfoTag';
@@ -14,9 +14,9 @@ import { Activity, Power, HelpCircle, X } from 'lucide-react';
 export default function App() {
   // 1. Initialise master settings
   const [settings, setSettings] = useState<VJSettings>({
-    primaryColor: '#043df2',     // Blue
-    secondaryColor: '#8b11f7',   // Purple
-    accentColor: '#ff2ad4',      // Magenta
+    primaryColor: '#ffffff',     // Liquid chrome silver
+    secondaryColor: '#0a0a1f',   // Deep ink
+    accentColor: '#00e1ff',      // Electric cyan
     brightness: 1.0,
     noiseDensity: 1.5,
     flowSpeed: 0.85,

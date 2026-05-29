@@ -171,19 +171,15 @@ export class AudioAnalyser {
       const midCount = midEnd - bassEnd;
       const trebleCount = len - midEnd;
 
-      const rawBass = bassSum / (bassCount || 1);
-      const rawMid = midSum / (midCount || 1);
-      const rawTreble = trebleSum / (trebleCount || 1);
+      const targetBass = Math.min(2.0, (bassSum / (bassCount || 1)) * sensitivity);
+      const targetMid = Math.min(2.0, (midSum / (midCount || 1)) * sensitivity);
+      const targetTreble = Math.min(2.0, (trebleSum / (trebleCount || 1)) * sensitivity);
 
-      // Apply simple exponential attack and decay to smooth audio jumps and reduce sudden visual flickering
-      this.bass += (rawBass - this.bass) * 0.3;
-      this.mid += (rawMid - this.mid) * 0.2;
-      this.treble += (rawTreble - this.treble) * 0.25;
-
-      // Compound sensitivity
-      this.bass = Math.min(2.0, this.bass * sensitivity);
-      this.mid = Math.min(2.0, this.mid * sensitivity);
-      this.treble = Math.min(2.0, this.treble * sensitivity);
+      // Smooth toward the current audio energy. Sensitivity is applied to the raw
+      // target only, so density can rise on peaks and decay when the signal drops.
+      this.bass += (targetBass - this.bass) * (targetBass > this.bass ? 0.35 : 0.18);
+      this.mid += (targetMid - this.mid) * (targetMid > this.mid ? 0.28 : 0.14);
+      this.treble += (targetTreble - this.treble) * (targetTreble > this.treble ? 0.32 : 0.16);
       this.volume = (this.bass + this.mid + this.treble) / 3.0;
     }
 

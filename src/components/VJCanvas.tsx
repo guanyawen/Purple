@@ -125,11 +125,12 @@ const FRAGMENT_SHADER_SOURCE = `
     float rotation_offset = u_time * u_flow_speed * 0.22 + u_bass_phase * 0.12;
     float swirled_angle = angle_polar + rotation_offset + sin(radius_polar * 1.5 - u_time * 0.4) * 0.3;
 
-    // Slow structural oscillation breathing cycle for density stability
-    float density_breath = sin(u_time * 0.15) * 0.25; 
-    // Powerful audio-reactive decompression: heavy bass and mids instantly clear the density to return to spacious low-density waves
-    float audio_reduction = u_bass * 0.7 + u_mid * 0.35;
-    float reactive_density = u_density * (1.0 + density_breath) * max(0.35, 1.0 - audio_reduction);
+    // Current audio energy drives detail density in both directions:
+    // quiet passages relax into wider, sparse waves; peaks tighten into denser filaments.
+    float density_breath = sin(u_time * 0.15) * 0.08; 
+    float audio_energy = clamp(u_bass * 0.55 + u_mid * 0.3 + u_treble * 0.15, 0.0, 1.6);
+    float audio_density = mix(0.55, 1.85, smoothstep(0.05, 1.15, audio_energy));
+    float reactive_density = u_density * (audio_density + density_breath);
 
     // Dynamically expand coordinate system outwards with bass beats
     float radial_expansion = sin(radius_polar * 4.0 - u_time * 2.5 - u_bass_phase * 2.0) * (u_bass * 0.3);
