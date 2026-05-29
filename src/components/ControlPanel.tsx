@@ -4,7 +4,7 @@
  */
 
 import React, { useRef, useState } from 'react';
-import { VJSettings, AudioSourceType, COLOR_PRESETS, ColorPreset } from '../types';
+import { VJSettings, AudioSourceType, COLOR_PRESETS } from '../types';
 import { AudioAnalyser } from '../utils/audio';
 import { 
   Sliders, 
@@ -57,16 +57,6 @@ export default function ControlPanel({
     setSettings(prev => ({
       ...prev,
       [key]: value
-    }));
-  };
-
-  // Switch Color Presets
-  const applyPreset = (preset: ColorPreset) => {
-    setSettings(prev => ({
-      ...prev,
-      primaryColor: preset.primary,
-      secondaryColor: preset.secondary,
-      accentColor: preset.accent
     }));
   };
 
@@ -176,25 +166,18 @@ export default function ControlPanel({
           {activeTab === 'visual' && (
             <div className="space-y-5 animate-fadeIn">
               
-              {/* Presets Grid */}
+              {/* Fixed Color Preset */}
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
                   <Palette className="w-3.5 h-3.5" />
                   <span>COLOR PRESET MAP</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {COLOR_PRESETS.map(preset => {
-                    const isSelected = 
-                      settings.primaryColor.toLowerCase() === preset.primary.toLowerCase() &&
-                      settings.secondaryColor.toLowerCase() === preset.secondary.toLowerCase() &&
-                      settings.accentColor.toLowerCase() === preset.accent.toLowerCase();
                     return (
-                      <button
+                      <div
                         key={preset.id}
-                        onClick={() => applyPreset(preset)}
-                        className={`p-2.5 rounded-lg border text-left flex flex-col items-stretch gap-1.5 cursor-pointer hover:bg-white/5 transition-all text-ellipsis overflow-hidden ${
-                          isSelected ? 'border-cyan-500/80 bg-cyan-950/20' : 'border-white/5 bg-black/40'
-                        }`}
+                        className="p-2.5 rounded-lg border border-cyan-500/80 bg-cyan-950/20 text-left flex flex-col items-stretch gap-1.5 text-ellipsis overflow-hidden"
                       >
                         <span className="text-[10px] font-sans font-semibold text-white truncate">
                           {preset.name.split(' ')[0]}
@@ -204,43 +187,9 @@ export default function ControlPanel({
                           <span className="w-2.5 h-2.5 rounded-full border border-white/10" style={{ backgroundColor: preset.secondary }} />
                           <span className="w-2.5 h-2.5 rounded-full border border-white/10" style={{ backgroundColor: preset.accent }} />
                         </div>
-                      </button>
+                      </div>
                     );
                   })}
-                </div>
-              </div>
-
-              {/* Advanced Color Finetuning */}
-              <div className="p-3 bg-black/40 border border-white/5 rounded-xl space-y-2.5">
-                <span className="text-[10px] text-zinc-400 font-mono tracking-wider block">CUSTOM PALETTE FINE-TUNING</span>
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-[8px] text-white/40">PRIMARY</span>
-                    <input
-                      type="color"
-                      value={settings.primaryColor}
-                      onChange={e => updateSetting('primaryColor', e.target.value)}
-                      className="w-full h-8 bg-zinc-900 border border-white/10 rounded cursor-pointer p-0.5"
-                    />
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-[8px] text-white/40">SECONDARY</span>
-                    <input
-                      type="color"
-                      value={settings.secondaryColor}
-                      onChange={e => updateSetting('secondaryColor', e.target.value)}
-                      className="w-full h-8 bg-zinc-900 border border-white/10 rounded cursor-pointer p-0.5"
-                    />
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-[8px] text-white/40">ACCENT</span>
-                    <input
-                      type="color"
-                      value={settings.accentColor}
-                      onChange={e => updateSetting('accentColor', e.target.value)}
-                      className="w-full h-8 bg-zinc-900 border border-white/10 rounded cursor-pointer p-0.5"
-                    />
-                  </div>
                 </div>
               </div>
 

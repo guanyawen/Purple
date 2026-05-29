@@ -52,35 +52,11 @@ export interface ColorPreset {
 
 export const COLOR_PRESETS: ColorPreset[] = [
   {
-    id: 'nebula-river',
-    name: '星云河流 (Nebula River)',
-    primary: '#043df2', // Deep cold blue
-    secondary: '#8b11f7', // Deep Indigo Purple
-    accent: '#ff2ad4', // Pink Purple
-    description: '深海蓝紫色星云与闪耀粉紫极光'
-  },
-  {
     id: 'liquid-chrome',
     name: '金属液铬 (Liquid Chrome)',
     primary: '#ffffff', // High reflective silver
     secondary: '#0a0a1f', // Ultra dark background blue
     accent: '#00e1ff', // Glowing cyan highlights
     description: '液态水银折射配比电光青色反射点缀'
-  },
-  {
-    id: 'acid-matrix',
-    name: '酸性微光 (Acid Matrix)',
-    primary: '#12003c', // Matrix deep purple
-    secondary: '#2affb1', // Acid Mint Teal
-    accent: '#0051ff', // Brilliant Azure
-    description: '赛博幽灵荧光，折射薄荷青与靛蓝闪斑'
-  },
-  {
-    id: 'hyper-void',
-    name: '至暗全息 (Hyper Void)',
-    primary: '#6700ec', // Ultraviolet
-    secondary: '#001a4e', // Stygian Midnight
-    accent: '#e6e6fa', // Silver lavender
-    description: '极深邃暗场，不规则星尘高亮与淡铅白'
   }
 ];
